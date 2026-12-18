@@ -713,3 +713,28 @@
     const downloadBtn = document.getElementById('downloadBtn');
     const modal = document.getElementById('downloadModal');
     const closeModal = document.getElementById('closeModal');
+    const progressFill = document.getElementById('progressFill');
+    const modalText = document.getElementById('modalText');
+
+    downloadBtn.addEventListener('click', e => {
+      const href = downloadBtn.getAttribute('href');
+      if (href === '#') e.preventDefault();
+      modal.classList.add('active');
+      progressFill.style.width = '0%';
+      modalText.textContent = 'Соединение с сервером загрузки 3256...';
+      setTimeout(() => {
+        progressFill.style.width = '65%';
+        modalText.textContent = 'Передача файла 3256_Launcher.exe...';
+      }, 400);
+      setTimeout(() => {
+        progressFill.style.width = '100%';
+        modalText.textContent = href === '#' 
+          ? 'Готово! (Осталось привязать ссылку на .exe в коде)' 
+          : 'Лаунчер загружается! Запусти файл после скачивания.';
+      }, 1100);
+    });
+
+    closeModal.addEventListener('click', () => modal.classList.remove('active'));
+  </script>
+</body>
+</html>
